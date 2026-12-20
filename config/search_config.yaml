@@ -1,0 +1,72 @@
+project:
+  slug: "2026_ai_generated_image_aversion"
+  title_en: "Why Do People Dislike AI-Generated Images? Decomposing Perceptual Artifacts and Attribution-Driven Disappointment via Meta-Analytic Structural Equation Modeling and Large-Scale Open Preference Data"
+  title_ja: "なぜ人はAI生成画像に失望するのか？―視覚的違和感と帰属バイアスを分解するメタ分析構造方程式モデリング（MASEM）および大規模公開データ統合解析―"
+  mode: "pilot"  # "pilot" or "full"
+  random_seed: 42
+
+literature_search:
+  publication_year_min: 2017
+  publication_year_max: 2026
+  databases:
+    - "Web of Science Core Collection"
+    - "Scopus"
+    - "PsycINFO (APA PsycNet)"
+    - "ACM Digital Library"
+    - "OpenAlex API (filter + select)"
+    - "PsyArXiv / arXiv"
+  query_terms:
+    intervention:
+      - "AI-generated art*"
+      - "AI art*"
+      - "AI-generated image*"
+      - "artificial intelligence art*"
+      - "generative AI"
+      - "computer-generated art*"
+      - "text-to-image"
+    outcome:
+      - "aesthetic*"
+      - "liking"
+      - "beauty"
+      - "preference*"
+      - "aversion"
+      - "bias"
+      - "devaluation"
+      - "disappointment"
+      - "creativity"
+      - "authenticity"
+      - "awe"
+    comparator:
+      - "human-made"
+      - "human-created"
+      - "human artist*"
+      - "label*"
+      - "authorship"
+      - "source attribution"
+
+eligibility:
+  include: "Human evaluation experiments/surveys on visual images reporting AI-vs-human label effect size (Hedges' g convertible) or correlation matrix R (2017-2026)"
+  exclude: "Text/music/video-only studies; surveys without visual stimuli; automated ML metrics without human evaluation"
+  double_coding_min_kappa: 0.80
+
+open_datasets:
+  richhf_18k:
+    url: "https://github.com/google-research-datasets/richhf-18k"
+    paired_images: "https://huggingface.co/datasets/yuvalkirstain/pickapic_v1"
+    size: 17760
+    variables: ["aesthetics_score", "artifact_score", "misalignment_score", "overall_score", "artifact_map"]
+  imagereward_db:
+    url: "https://huggingface.co/datasets/zai-org/ImageRewardDB"
+    repo: "https://github.com/THUDM/ImageReward"
+    size: 137000
+  bellaiche_2023_osf:
+    url: "https://osf.io/cgw8v/"
+  pew_atp_benchmark:
+    url: "https://www.pewresearch.org/american-trends-panel-datasets/"
+
+analysis:
+  r_packages: ["metafor", "metaSEM", "clubSandwich", "lme4"]
+  python_packages: ["pandas", "statsmodels", "scipy"]
+  study1_meta: "three_level_reml_cr2_and_tssem"
+  study2_ipd: "crossed_random_effects_model"
+  study3_bottom_up: "ols_gam_shapley_lmg"

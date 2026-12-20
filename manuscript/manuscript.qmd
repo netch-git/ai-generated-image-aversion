@@ -1,0 +1,44 @@
+---
+title: "Why Do People Dislike AI-Generated Images? Decomposing Perceptual Artifacts and Attribution-Driven Disappointment via Meta-Analytic Structural Equation Modeling and Large-Scale Open Preference Data"
+subtitle: "Preprint Draft"
+author:
+  - name: "Author Name (Anonymized for Peer Review)"
+    affiliation: "Affiliation"
+date: "2026"
+abstract: |
+  Replace this paragraph with the structured or unstructured abstract of the manuscript.
+  Keep the word count within the target journal limit and draw all reported figures from
+  audited outputs rather than manual transcription.
+format:
+  docx:
+    number-sections: true
+  pdf:
+    documentclass: article
+    keep-tex: true
+    number-sections: true
+---
+
+# Introduction
+
+Provide background, research gap, and the primary research questions here.
+
+# Data and Methods
+
+Describe literature retrieval, screening criteria, public macro data sources, and statistical modeling procedures.
+All configuration parameters are maintained in `config/`.
+
+# Results
+
+Present findings derived strictly from files in `audited_outputs/tables/` and `audited_outputs/figures/`.
+
+# Discussion
+
+Interpret the empirical results, methodological limitations, and implications for policy and research.
+
+# Conclusion
+
+Summarize the core contribution concisely.
+
+# References
+
+<!-- Citations are managed in manuscript/references.bib after DOI verification. -->

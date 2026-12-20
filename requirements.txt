@@ -1,0 +1,7 @@
+# Minimal Python dependencies for reproducible research pipeline
+PyYAML>=6.0
+requests>=2.31
+numpy>=1.26
+pandas>=2.2
+scipy>=1.12
+matplotlib>=3.8

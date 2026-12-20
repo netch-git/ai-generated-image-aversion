@@ -1,0 +1,46 @@
+# Copyrighted PDFs and large raw/processed datasets (keep out of Git)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+literature/pdfs/*
+!literature/pdfs/.gitkeep
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# R / renv
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/staging/
+
+# Quarto build artifacts
+.quarto/
+*_files/
+*_cache/
+manuscript/_output/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~

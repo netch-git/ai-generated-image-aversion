@@ -1,0 +1,22 @@
+project:
+  type: default
+  output-dir: _output
+
+execute:
+  echo: false
+  warning: false
+  message: false
+
+format:
+  docx:
+    toc: false
+    number-sections: true
+  pdf:
+    documentclass: article
+    keep-tex: true
+    number-sections: true
+    papersize: a4
+    geometry:
+      - margin=25mm
+    linestretch: 1.5
+    fig-dpi: 300
