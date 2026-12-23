@@ -1,0 +1,5 @@
+- AI-labeled images receive lower ratings than human-made art (Hedges' g = -0.43).
+- Blind evaluation reverses the bias, favoring actual AI images (g = +1.12).
+- Devaluation hits meaning/worth twice as hard as liking/beauty (p < 0.001).
+- Perceived effort accounts for 85.7% of meaning devaluation in IPD mediation.
+- In RichHF-18K (N = 17,760), misalignment drives 36.7% of quality variance.

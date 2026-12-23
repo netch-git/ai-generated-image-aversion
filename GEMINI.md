@@ -67,4 +67,4 @@
   - **RQ2（評価次元の非対称性）**: 感覚評価（Liking/Beauty）vs. 意味・価値評価（Profundity/Worth）の低下幅差、事前ラベル vs. 事後開示
   - **RQ3（ボトムアップ経路）**: RichHF-18K / ImageRewardDB における `artifact_score`・`misalignment_score`・`aesthetics_score` の相対重要度
   - **H1**（トップダウン媒介）/ **H2**（感覚 vs. 価値の乖離）/ **H3**（鑑賞者特性による調整）/ **H4**（ボトムアップ破綻の非線形ペナルティ）
-- **Frozen Snapshot Date**: `TBD`（本番データ取得時に確定日を記入）
+- **Frozen Snapshot Date**: `2026-12-23`（OpenAlex 261件 / Bellaiche et al. 2023 OSF `cgw8v` / RichHF-18K 17,760件 確定済み）
