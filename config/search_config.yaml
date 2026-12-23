@@ -1,6 +1,6 @@
 project:
   slug: "2026_ai_generated_image_aversion"
-  title_en: "Why Do People Dislike AI-Generated Images? Decomposing Perceptual Artifacts and Attribution-Driven Disappointment via Meta-Analytic Structural Equation Modeling and Large-Scale Open Preference Data"
+  title_en: "Perceptual Artifacts and Attribution Disappointment in Human Evaluations of AI-Generated Images"
   title_ja: "なぜ人はAI生成画像に失望するのか？―視覚的違和感と帰属バイアスを分解するメタ分析構造方程式モデリング（MASEM）および大規模公開データ統合解析―"
   mode: "pilot"  # "pilot" or "full"
   random_seed: 42

@@ -1,7 +1,6 @@
 ---
-title: Why Do People Dislike AI-Generated Images? Decomposing Perceptual Artifacts
-  and Attribution-Driven Disappointment via Meta-Analytic Structural Equation Modeling
-  and Large-Scale Open Preference Data
+title: Perceptual Artifacts and Attribution Disappointment in Human Evaluations of
+  AI-Generated Images
 subtitle: Anonymized Manuscript for Double-Anonymous Peer Review
 author:
 - name: Anonymous Author(s)
@@ -15,25 +14,22 @@ keywords:
 - effort heuristic
 - meta-analysis
 - RichHF-18K
-abstract: 'Evaluations of AI-generated images exhibit a persistent paradox: viewers
-  often prefer synthetic imagery under blind inspection yet downgrade comparable works
-  once AI authorship is disclosed or perceived. To separate top-down attribution disappointment
-  from bottom-up perceptual dissatisfaction, this research integrates three open empirical
-  studies. Study 1 synthesizes open-access experiments (23 verified effects across
-  five experiments; 261 OpenAlex records) via REML random-effects meta-analysis. Attributed
-  AI labels reduce ratings (k = 8, Hedges'' g = -0.432, 95% CI [-0.577, -0.286], p
-  < .001; Egger''s p = .164), penalizing meaning/worth (g = -0.560) more than sensory
-  ratings (g = -0.308; Q_between = 4.04, p = .044). Under blind conditions, evaluations
-  reverse toward AI images (k = 3, g = +1.121, p < .001). Study 2 re-analyzes open
-  microdata (N = 148, 4,440 observations), confirming steeper meaning/worth devaluation
-  (interaction beta_z = -0.189, p < .001). Cluster-bootstrap mediation attributes
-  85.7% of meaning/worth loss to perceived effort alongside emotion (23.2%) and story
-  (15.9%), reversing the direct effect (c'' = +0.097). Study 3 decomposes RichHF-18K
-  (N = 17,760; R^2 = .875). Misalignment (36.7%) and artifacts (31.1%) account for
-  67.8% of explained variance; artifact share rises from 29.9% in art/illustration
-  to 32.3% in human portraits and photorealistic commercial images. Together, these
-  findings establish a dual-pathway model separating attribution bias from perceptual
-  defects.
+abstract: 'People often rate AI-generated images lower than human work once AI authorship
+  is known, yet blind tests show the reverse pattern. This paper examines whether
+  low ratings come from source knowledge or from visual flaws. It combines three open
+  studies. Study 1 pools open-access experiments (23 effects across five tests; 261
+  OpenAlex records) with REML meta-analysis. Attributed AI labels lower mean ratings
+  (k = 8, Hedges'' g = -0.432, 95% CI [-0.577, -0.286], p < .001; Egger p = .164).
+  Drops are larger for meaning and worth (g = -0.560) than for liking and beauty (g
+  = -0.308; Q_between = 4.04, p = .044). Under blind viewing, actual AI images score
+  higher (k = 3, g = +1.121, p < .001). Study 2 re-analyzes open data (N = 148, 4,440
+  trials) with mixed models. Meaning and worth decline faster than sensory ratings
+  (interaction beta_z = -0.189, p < .001). Perceived effort mediates 85.7% of that
+  drop, alongside emotion (23.2%) and story (15.9%); the direct label effect turns
+  positive (c'' = +0.097). Study 3 models RichHF-18K ratings (N = 17,760; R^2 = .875).
+  Misalignment (36.7%) and flaws (31.1%) explain 67.8% of fit, and flaw share is 32.3%
+  for human portraits and photo ads versus 29.9% for art. Source bias and image flaws
+  act as separate forces.
 
   '
 format:
@@ -47,62 +43,60 @@ format:
 
 # Introduction
 
-Generative text-to-image systems produce visual artifacts that frequently rival human illustration and photography in surface fluency. Yet empirical research consistently reports negative reactions when viewers evaluate images believed to originate from artificial intelligence [@bellaiche2023humans; @horton2023bias; @millet2023defending; @zhang2026will]. At the same time, studies removing authorship cues frequently find no penalty or even a preference for AI-generated works over human-created counterparts [@grassini2024understanding; @hees2025human]. This discrepancy raises a central theoretical question for human–computer interaction and empirical aesthetics: when people express dislike or disappointment toward AI-generated images, how much reflects *knowing* that an image was created by AI (a top-down attribution pathway) versus *seeing* visual defects in the image itself (a bottom-up perceptual pathway)?
+Text-to-image models now produce pictures that look close to human paintings and photographs. Yet viewers often give lower scores to images that are labeled as AI work [@bellaiche2023humans; @horton2023bias; @millet2023defending; @zhang2026will]. At the same time, blind tests without source labels often show no penalty or even a clear preference for AI images [@grassini2024understanding; @hees2025human]. The gap between those two outcomes is the main puzzle in this literature. When a person says they dislike an AI image, how much of that judgment is about knowing the creator is AI (a top-down attribution path), and how much is about seeing flaws in the image itself (a bottom-up perceptual path)?
 
-Recent syntheses have begun mapping the scope of anti-AI bias. A meta-analysis by @rooij2025bias reported small but reliable negative pooled effects across sensory-motor, emotion-valuation, and knowledge-meaning aesthetic systems. Individual experimental studies have further proposed distinct psychological mechanisms: reduced perceived creative effort [@bellaiche2023humans], anthropocentric threat to human uniqueness and reduced awe [@millet2023defending], attenuated emotional intentionality [@demmer2023does], implicit biases captured during free viewing [@zhou2023eyes], and perceived value spillover that elevates human creativity by contrast [@horton2023bias]. However, three empirical gaps remain unresolved in the existing literature:
+Recent reviews map the broad size of this bias. In a meta-analysis, @rooij2025bias found negative pooled effects across sensory-motor, emotion-valuation, and knowledge-meaning systems. Single lab studies point to several candidate causes: lower perceived effort [@bellaiche2023humans], threat to human uniqueness and reduced awe [@millet2023defending], weaker emotional intent [@demmer2023does], implicit attitudes in free viewing [@zhou2023eyes], and contrast effects that raise human creativity ratings [@horton2023bias]. Still, three empirical issues are not yet resolved.
 
-1. **Competing top-down mechanisms remain under-compared within a unified mediation structure.** Studies often test perceived effort, narrative richness, emotional resonance, or anthropocentric creativity in isolation rather than estimating their simultaneous indirect effects.
-2. **Sensory-vs.-meaning evaluation asymmetry requires direct hierarchical testing.** Although narrative accounts suggest that people dislike AI images less for how they *look* than for what they *mean* or are *worth*, formal participant-level tests comparing sensory and meaning/worth slopes alongside viewer-trait moderators remain scarce.
-3. **Top-down psychology experiments and bottom-up computer-vision preference datasets have remained siloed.** Laboratory experiments typically use identical stimuli with manipulated labels, holding image defects constant. In real-world usage, however, viewers confront imperfect AI outputs containing anatomical distortions, rendering artifacts, and prompt–image misalignment [@liang2024rich]. Understanding dissatisfaction in natural deployment requires quantifying how heavily perceptual flaws drive overall evaluations relative to baseline aesthetics.
+First, competing top-down mediators are rarely compared in one joint model. Past studies often test effort, story, or emotion alone, so the relative share of each path is unclear. Second, the gap between sensory ratings (liking and beauty) and meaning or worth ratings (profundity, worth, and meaningfulness) is rarely tested inside the same participant-level mixed model alongside viewer traits. Third, lab studies on authorship labels are separated from computer-vision preference datasets. Lab experiments usually keep image quality fixed and swap only the label. Real-world AI images, by contrast, contain distorted hands, texture errors, and prompt mismatches [@liang2024rich]. Measuring user dissatisfaction outside the lab requires modeling how large those flaw penalties are relative to baseline visual appeal.
 
-To address these gaps without conflating perceptual quality with authorship bias, the present paper advances a **Dual-Pathway Disappointment Model** and investigates three research questions across three studies using exclusively open, reproducible data:
+This paper separates attribution bias from image defects using three open datasets. Three research questions structure the work:
 
-- **RQ1 (Top-down mediation):** To what extent do perceived effort, emotional resonance, and narrative/meaning cues mediate the negative effect of AI authorship labels on image evaluation?
-- **RQ2 (Evaluative asymmetry and moderation):** Is AI-label devaluation significantly steeper for meaning/worth judgments (profundity, worth, meaningfulness) than for sensory judgments (liking, beauty), and how do viewer traits moderate this slope?
-- **RQ3 (Bottom-up defect decomposition):** Under known AI authorship in large-scale real-world preference data (RichHF-18K), what are the relative linear, nonlinear, and context-dependent contributions of visual artifacts, prompt misalignment, and aesthetics to overall quality?
+1. RQ1 (Top-down mediation): How much of the AI-label drop is carried by perceived effort, emotional response, and story or meaning cues?
+2. RQ2 (Rating asymmetry and moderation): Is the drop steeper for meaning and worth than for liking and beauty, and which viewer traits shift that slope?
+3. RQ3 (Bottom-up defect share): When AI authorship is already known in RichHF-18K, what are the linear, nonlinear, and genre-specific shares of visual flaws, prompt misalignment, and aesthetics in overall score?
 
-Four directional hypotheses guide the empirical tests:
+Four hypotheses are tested:
 
-- **H1:** The negative effect of an AI label on overall evaluation is primarily mediated by reduced perceived effort, supplemented by smaller indirect paths through narrative/story and emotional cues.
-- **H2:** AI-label devaluation is significantly larger on meaning/worth dimensions than on sensory dimensions, both across published studies (Study 1) and within individual participant data (Study 2).
-- **H3:** Viewer traits reflecting artistic openness, empathy, and mindset as well as explicit AI attitudes significantly moderate the steepness of meaning/worth devaluation.
-- **H4:** In RichHF-18K, visual artifacts and prompt misalignment substantially reduce overall image quality even after controlling for aesthetics, with amplified artifact penalties for human portraits and photorealistic/commercial prompts.
+- H1: The AI-label drop is mediated mainly by perceived effort, with smaller indirect paths through story and emotion.
+- H2: The negative label effect is larger on meaning and worth than on liking and beauty, both across published studies (Study 1) and inside participant microdata (Study 2).
+- H3: Traits tied to openness, empathy, mindset, and explicit AI attitudes alter the slope of meaning and worth devaluation.
+- H4: In RichHF-18K, visual flaws and prompt misalignment depress overall scores even after controlling for aesthetics, and flaw penalties are larger for human portraits and photorealistic commercial images than for art prompts.
 
-Table 1 summarizes how this three-study architecture extends prior empirical syntheses.
+Table 1 compares the design of the present studies with prior work.
 
-| Feature | Prior Synthesis [@rooij2025bias] | Single Lab Paradigms [@bellaiche2023humans; @horton2023bias] | Present Research (Studies 1–3) |
+| Feature | Prior Synthesis [@rooij2025bias] | Single Lab Studies [@bellaiche2023humans; @horton2023bias] | Present Research (Studies 1 to 3) |
 | :--- | :--- | :--- | :--- |
-| Primary design | Aggregate meta-analysis | Label-manipulation experiments | Meta-analysis + IPD re-analysis + large-scale open CV dataset |
-| Blind vs. attributed contrast | Aggregated across aesthetic systems | Single condition per experiment | Explicit sign-reversal benchmark (*g* = -0.432 vs. +1.121) |
-| Competing mediation test | Not modeled structurally | Partial or single-mediator tests | Parallel mediation (effort, emotion, story/creativity) |
-| Individual-difference moderation | Study-level only | Study-specific regressions | Harmonized mixed-effects interaction battery (8 moderators) |
-| Real-world bottom-up artifacts | Excluded (label-held constant) | Controlled/curated stimuli | Exact Shapley/LMG + B-spline decomposition (*N* = 17,760) |
+| Primary design | Aggregate meta-analysis | Label-swap experiments | Meta-analysis, IPD re-analysis, and open CV preference data |
+| Blind vs. attributed split | Grouped by aesthetic system | One condition per study | Direct sign-reversal check (*g* = -0.432 vs. +1.121) |
+| Competing mediators | Not estimated jointly | Single or partial mediators | Joint parallel mediation (effort, emotion, story) |
+| Trait moderation | Study-level only | Study-specific models | Unified mixed-effects battery (8 moderators) |
+| Real-world image flaws | Excluded (labels vary, pixels fixed) | Curated or fixed stimuli | Exact Shapley/LMG and B-spline models (*N* = 17,760) |
 
-: Table 1. Positioning of the present dual-pathway design relative to prior literature.
+: Table 1. Comparison of study design relative to prior syntheses and single experiments.
 
 ---
 
-# Study 1: Systematic Synthesis of Attributed vs. Blind AI-Image Evaluations
+# Study 1: Meta-Analysis of Attributed and Blind AI-Image Evaluations
 
 ## Method
 
-### Retrieval Strategy and Zero-Hallucination Coding
+### Retrieval and Coding Rules
 
-A structured search was executed via the OpenAlex API (`publication_year:2017-2026`, `type:article|preprint`) combining intervention, outcome, and comparator terms defined externally in `config/search_config.yaml`. The full query retrieved 261 unique candidate records (HTTP 200; API-verified metadata archived in `literature/openalex_search_summary.json` and `literature/prisma_screening_candidates.csv`). To guarantee complete numerical traceability, primary effect-size extraction used only (a) peer-reviewed open-access full-text XML articles accessible through Europe PMC and (b) publicly archived experimental microdata on the Open Science Framework (OSF node `cgw8v`). All cited DOIs were cross-verified programmatically against OpenAlex/Crossref APIs prior to inclusion in `manuscript/references.bib`.
+Bibliographic records were retrieved from the OpenAlex REST API (`publication_year:2017-2026`, `type:article|preprint`) using structured filter and select queries stored in `config/search_config.yaml`. The query returned 261 unique candidate records (HTTP 200; metadata archived in `literature/openalex_search_summary.json` and `literature/prisma_screening_candidates.csv`). To keep every extracted statistic auditable, only two primary sources are coded: peer-reviewed open-access full-text XML articles in Europe PMC and raw public data archived on the Open Science Framework (OSF node `cgw8v`). Every DOI in `manuscript/references.bib` is verified against the OpenAlex or Crossref API before build.
 
-This verification protocol yielded **23 traceable effect sizes** across five experiments from four unique peer-reviewed DOIs: @bellaiche2023humans Study 1 (*N* = 149; four attributed within-subject outcomes), @bellaiche2023humans Study 2 (*N* = 148; five attributed outcomes computed directly from OSF raw CSV data), @horton2023bias Experiment 1 (*N* = 119; nine attributed outcomes including overall composite, sensory, and value/skill ratings), @grassini2024understanding (*N* = 201; two perceived-AI attributed slopes and two blind actual-origin benchmarks), and @hees2025human Experiment 1 (*N* = 127; blind forced-choice preference). All effect sizes were converted to **Hedges' *g*** with small-sample correction factor $J(df) = 1 - 3/(4df - 1)$ and oriented such that **negative values indicate lower ratings for AI images relative to human images**.
+This rule yields 23 traceable effect sizes from five experiments and four unique peer-reviewed DOIs. The coded studies are @bellaiche2023humans Study 1 (*N* = 149; four attributed within-subject outcomes), @bellaiche2023humans Study 2 (*N* = 148; five attributed outcomes computed directly from the OSF CSV file), @horton2023bias Experiment 1 (*N* = 119; nine attributed outcomes covering overall, sensory, and value or skill ratings), @grassini2024understanding (*N* = 201; two perceived-AI slopes and two blind actual-origin benchmarks), and @hees2025human Experiment 1 (*N* = 127; blind forced-choice preference). Effect sizes are converted to Hedges' *g* with the small-sample factor $J(df) = 1 - 3/(4df - 1)$. Negative values mean AI images are rated lower than human images.
 
-### Statistical Modeling
+### Statistical Models
 
-Primary pooling used restricted maximum likelihood (REML) random-effects meta-analysis implemented in `src/04_study1_meta_masem.py` (with an accompanying three-level `metafor`/`clubSandwich`/`metaSEM` R script provided in `src/04_study1_meta_masem.R` for multi-study expansion). Heterogeneity was quantified via Cochran's *Q*, $I^2$, between-effect variance $\tau^2$, and 95% prediction intervals. Publication bias was evaluated with Egger's regression intercept test, and robustness was examined via leave-one-out (LOO) re-estimation. To test **H2**, a Wald-type $Q_{\text{between}}$ contrast compared primary attributed sensory outcomes against attributed meaning/worth outcomes, while blind-condition benchmarks were synthesized separately to preserve construct validity. To prototype **RQ1/H1**, a two-stage structural equation mediation model (TSSEM-style path solver with 2,000 parametric Wishart bootstrap draws) estimated simultaneous indirect effects from AI label through perceived effort, creativity/meaning, and narrativity/emotion using the participant-condition aggregated correlation matrix (*N* = 148) from Study 2 IPD.
+Pooled estimates use restricted maximum likelihood (REML) random-effects models in `src/04_study1_meta_masem.py`. A companion three-level R script (`metafor`, `clubSandwich`, and `metaSEM`) is provided in `src/04_study1_meta_masem.R` for multi-study expansion. Heterogeneity is summarized with Cochran's *Q*, $I^2$, between-effect variance $\tau^2$, and 95% prediction intervals. Small-study asymmetry is tested with Egger's regression intercept, and sensitivity is checked with leave-one-out (LOO) re-estimation. For H2, a Wald-type $Q_{\text{between}}$ test compares primary attributed sensory effects against primary attributed meaning and worth effects. Blind benchmarks are pooled separately because they measure visual preference without source labels. For RQ1 and H1, a two-stage path model (TSSEM-style solver with 2,000 parametric Wishart draws) estimates joint indirect effects through effort, creativity/meaning, and narrativity/emotion using the participant-condition correlation matrix (*N* = 148) from Study 2.
 
 ## Results
 
-### Overall Attributed-Label Effect and Blind-Condition Reversal
+### Attributed Labels and Blind Reversal
 
-Across the eight primary attributed-label effects (one sensory and one meaning/worth primary outcome per experiment; Table 2), REML pooling revealed a statistically reliable anti-AI bias of **Hedges' *g* = -0.432** (*SE* = 0.074, 95% CI [-0.577, -0.286], *z* = -5.82, *p* = 6.01 × 10^-9^). Heterogeneity was substantial (*Q*(7) = 40.16, *p* < .001, $I^2$ = 82.6%, $\tau^2$ = 0.037), yielding a 95% prediction interval of [-0.934, +0.071]. Pooling all 20 attributed effect sizes yielded a closely aligned estimate (*g* = -0.410, *SE* = 0.040, 95% CI [-0.488, -0.332], *p* < .001, $I^2$ = 74.9%).
+Table 2 reports the REML pooled estimates. Across the eight primary attributed-label effects (one sensory and one meaning/worth outcome per experiment), the pooled effect is negative: Hedges' *g* = -0.432 (*SE* = 0.074, 95% CI [-0.577, -0.286], *z* = -5.82, *p* = 6.01 × 10^-9^). Heterogeneity is high (*Q*(7) = 40.16, *p* < .001, $I^2$ = 82.6%, $\tau^2$ = 0.037), and the 95% prediction interval spans -0.934 to +0.071. Pooling all 20 attributed effects gives a similar value (*g* = -0.410, *SE* = 0.040, 95% CI [-0.488, -0.332], *p* < .001, $I^2$ = 74.9%).
 
-Crucially, evaluating **blind actual-origin** comparisons reversed the direction entirely. Across blind benchmarks (*k* = 3; two from @grassini2024understanding and one from @hees2025human), participants preferred actual AI-generated artworks over human artworks (*g* = **+1.121**, *SE* = 0.323, 95% CI [+0.487, +1.755], *z* = 3.47, *p* = .0005, $I^2$ = 97.1%). Figure 1 displays this sign reversal across primary outcomes.
+When source labels are absent, the sign flips completely. Across the three blind benchmarks (@grassini2024understanding and @hees2025human), actual AI artworks are preferred over human artworks (*g* = +1.121, *SE* = 0.323, 95% CI [+0.487, +1.755], *z* = 3.47, *p* = .0005, $I^2$ = 97.1%). Figure 1 shows both groups on one scale.
 
 | Subgroup | *k* | Experiments | Hedges' *g* | *SE* | 95% CI | *p* | $I^2$ (%) | $\tau^2$ |
 | :--- | ---: | ---: | ---: | ---: | :--- | ---: | ---: | ---: |
@@ -117,19 +111,19 @@ Crucially, evaluating **blind actual-origin** comparisons reversed the direction
 
 ![Study 1 forest plot contrasting attributed AI-label devaluation against blind-condition preference for AI-generated artworks.](../audited_outputs/figures/fig_study1_forest.png){#fig-study1-forest width=95%}
 
-### Domain Moderation, Publication Bias, and Sensitivity
+### Subgroup Difference, Bias Test, and Sensitivity
 
-Supporting **H2** at the synthesis level, attributed-label devaluation was nearly twice as strong for **meaning/worth** evaluations (*g* = -0.560, 95% CI [-0.777, -0.343]) as for **sensory** evaluations (*g* = -0.308, 95% CI [-0.424, -0.193]), yielding a statistically significant subgroup difference ($Q_{\text{between}}$ = **4.04**, *p* = **.0445**).
+Consistent with H2, attributed-label penalties are larger on meaning and worth (*g* = -0.560, 95% CI [-0.777, -0.343]) than on sensory liking and beauty (*g* = -0.308, 95% CI [-0.424, -0.193]). The between-subgroup difference is statistically reliable ($Q_{\text{between}}$ = 4.04, *p* = .0445).
 
-Egger's regression test detected no statistically significant funnel-plot asymmetry across the eight primary attributed effects (intercept = -11.01, *SE* = 6.94, *t* = -1.59, *p* = **.164**; Figure 2). Leave-one-out sensitivity analysis confirmed that the pooled negative effect remained stable when omitting any single effect size, ranging from **-0.469** (omitting `B23S1_liking`) to **-0.378** (omitting `B23S2_worth`), with all eight 95% CIs remaining strictly below zero (Figure 3).
+Egger's regression test shows no clear funnel-plot asymmetry across the eight primary attributed effects (intercept = -11.01, *SE* = 6.94, *t* = -1.59, *p* = .164; Figure 2). In leave-one-out checks, the pooled effect stays negative after removing any single row, moving from -0.469 (omitting `B23S1_liking`) to -0.378 (omitting `B23S2_worth`). All eight omitted-study 95% CIs are below zero (Figure 3).
 
 ![Study 1 funnel plot for primary attributed-label effects with pseudo-95% CI boundaries and Egger regression result.](../audited_outputs/figures/fig_study1_funnel.png){#fig-study1-funnel width=75%}
 
 ![Study 1 leave-one-out sensitivity analysis showing stability of the pooled REML estimate across omissions.](../audited_outputs/figures/fig_study1_loo.png){#fig-study1-loo width=82%}
 
-### IPD-Grounded TSSEM Parallel Mediation
+### TSSEM Parallel Mediation Prototype
 
-Table 3 reports the Stage-2 parallel mediation estimates derived from the participant-condition aggregated correlation matrix (harmonic *N* = 148, 2,000 Wishart bootstrap draws; `audited_outputs/tables/study1_tssem_mediation.csv`). All three top-down indirect paths were statistically negative, led by **perceived effort** (-0.187, 95% CI [-0.280, -0.101]), followed by narrativity/emotion (-0.067, 95% CI [-0.142, -0.007]) and creativity/meaning (-0.064, 95% CI [-0.138, -0.010]). Controlling for these three mediators rendered the direct effect of the AI label non-significant and slightly positive (*c'* = +0.092, 95% CI [-0.014, +0.190]), consistent with **H1**.
+Table 3 lists Stage-2 parallel mediation estimates based on the participant-condition correlation matrix (harmonic *N* = 148, 2,000 Wishart draws; `audited_outputs/tables/study1_tssem_mediation.csv`). All three indirect paths are negative. Perceived effort is largest (-0.187, 95% CI [-0.280, -0.101]), while narrativity/emotion is -0.067 (95% CI [-0.142, -0.007]) and creativity/meaning is -0.064 (95% CI [-0.138, -0.010]). After controlling for those three paths, the direct label effect is not negative (*c'* = +0.092, 95% CI [-0.014, +0.190]). This ordering aligns with H1.
 
 | Pathway | Estimate | 95% CI Low | 95% CI High | Harmonic *N* |
 | :--- | ---: | ---: | ---: | ---: |
@@ -143,21 +137,21 @@ Table 3 reports the Stage-2 parallel mediation estimates derived from the partic
 
 ---
 
-# Study 2: One-Stage IPD Re-Analysis of Evaluation Asymmetry, Moderation, and Mediation
+# Study 2: Individual Participant Data Re-Analysis
 
 ## Method
 
-Study 2 re-analyzed publicly archived individual participant data from @bellaiche2023humans Study 2 (`https://osf.io/cgw8v/`, file `long_matched_AIArtStudy2.csv`, retrieved via OSF Waterbutler in `src/03_study2_ipd_reanalysis.py`). The matched dataset comprises **148 participants** evaluating **30 AI-generated artworks** (4,440 total observations) randomized to either "AI-created" (`ai_label = 1`) or "Human-created" (`ai_label = 0`) attribution labels. Five outcomes were z-standardized within the full analytic sample and grouped into a **Sensory Index** (`liking`, `beauty`) and a **Meaning/Worth Index** (`profundity`, `worth`, `meaningful`).
+Study 2 re-analyzes raw open data from @bellaiche2023humans Study 2 (`https://osf.io/cgw8v/`, file `long_matched_AIArtStudy2.csv`, fetched via OSF Waterbutler in `src/03_study2_ipd_reanalysis.py`). The matched sample contains 148 participants and 30 AI-generated artworks, giving 4,440 observations. Each artwork is randomly labeled as AI-created (`ai_label = 1`) or Human-created (`ai_label = 0`). Five outcomes are z-standardized across the sample and combined into two indices: the Sensory Index (`liking` and `beauty`) and the Meaning/Worth Index (`profundity`, `worth`, and `meaningful`).
 
-Four modeling stages were executed: (1) separate REML linear mixed-effects models (`MixedLM`) per outcome with participant random intercepts and stimulus variance components; (2) a formal **H2** domain-asymmetry test stacking sensory (`is_meaning_worth = 0`) and meaning/worth (`is_meaning_worth = 1`) indices (8,880 stacked observations) with an `ai_label × is_meaning_worth` interaction; (3) **H3** moderation models testing interactions between `ai_label` and eight z-standardized moderators (openness, empathy, positive AI attitudes, negative AI attitudes, growth mindset, fixed mindset, cognitive reflection `crtcorrect`, and representational vs. abstract painting type); and (4) parallel mediation (`ai_label → [effort, story, emo] → index`) with **1,000 participant-cluster bootstrap resamples**.
+Four models are estimated. First, separate REML linear mixed-effects models (`MixedLM`) are fit per outcome with participant random intercepts and stimulus variance terms. Second, a stacked model tests H2 across 8,880 rows using an `ai_label × is_meaning_worth` interaction (`is_meaning_worth = 0` for sensory, `1` for meaning/worth). Third, H3 moderation models test `ai_label` interactions with eight standardized variables: openness, empathy, positive AI attitudes, negative AI attitudes, growth mindset, fixed mindset, cognitive reflection (`crtcorrect`), and painting style (representational vs. abstract). Fourth, parallel mediation models (`ai_label → [effort, story, emo] → index`) compute 95% intervals using 1,000 participant-cluster bootstrap resamples.
 
 ## Results
 
-### Evaluation Asymmetry Across Outcomes (H2)
+### Asymmetry Between Sensory and Meaning Ratings (H2)
 
-Every individual rating dimension declined significantly under the AI label (Table 4; Figure 4). Devaluation was smallest for **sensory** evaluations—`liking` ($\beta_z$ = -0.187, *SE* = 0.026, *p* = 4.53 × 10^-13^) and `beauty` ($\beta_z$ = -0.190, *SE* = 0.026, *p* = 3.58 × 10^-13^)—and substantially steeper for **meaning/worth** evaluations: `meaningful` ($\beta_z$ = -0.252, *p* = 2.74 × 10^-30^), `profundity` ($\beta_z$ = -0.295, *p* = 1.97 × 10^-38^), and especially `worth` ($\beta_z$ = **-0.452**, *SE* = 0.023, *p* = 1.73 × 10^-85^).
+All five outcomes are lower under the AI label (Table 4; Figure 4). Sensory drops are smaller: `liking` is $\beta_z$ = -0.187 (*SE* = 0.026, *p* = 4.53 × 10^-13^) and `beauty` is $\beta_z$ = -0.190 (*SE* = 0.026, *p* = 3.58 × 10^-13^). Meaning and worth drops are steeper: `meaningful` is $\beta_z$ = -0.252 (*p* = 2.74 × 10^-30^), `profundity` is $\beta_z$ = -0.295 (*p* = 1.97 × 10^-38^), and `worth` is $\beta_z$ = -0.452 (*SE* = 0.023, *p* = 1.73 × 10^-85^).
 
-In the formal stacked interaction test (`audited_outputs/tables/study2_h2_asymmetry_test.csv`, 8,880 observations), the `ai_label × is_meaning_worth` term was **-0.189** (*SE* = 0.034, 95% CI [-0.256, -0.122], *p* = **3.19 × 10^-8^**), confirming **H2**: shifting from sensory appraisal to meaning/worth appraisal nearly doubles the negative effect of the AI label (from -0.190 *SD* to -0.379 *SD*).
+In the stacked interaction model (`audited_outputs/tables/study2_h2_asymmetry_test.csv`, 8,880 rows), `ai_label × is_meaning_worth` is -0.189 (*SE* = 0.034, 95% CI [-0.256, -0.122], *p* = 3.19 × 10^-8^). The drop on meaning and worth is roughly double the sensory drop (-0.379 *SD* vs. -0.190 *SD*). That result directly supports H2.
 
 | Outcome | Domain | $\beta_z$ (AI − Human) | *SE* | 95% CI | *p* | *N* obs |
 | :--- | :--- | ---: | ---: | :--- | ---: | ---: |
@@ -173,7 +167,7 @@ In the formal stacked interaction test (`audited_outputs/tables/study2_h2_asymme
 
 ### Viewer-Trait and Stimulus-Type Moderation (H3)
 
-Interaction analyses revealed systematic moderation by viewer dispositions, particularly on the Meaning/Worth Index (Table 5; Figure 5). Higher **openness** ($\beta_z$ = -0.081, *p* < .001), **empathy** (-0.058, *p* = .008), and **growth mindset** (-0.066, *p* = .002) amplified meaning/worth devaluation under AI labels. Conversely, higher **fixed mindset** (+0.058, *p* = .008), **cognitive reflection** (`crtcorrect`, +0.071, *p* = .001), and explicit **AI attitude scores** (`posai` = +0.127, *p* < .001; `negai` = +0.136, *p* < .001) showed positive interaction terms on the Meaning/Worth Index. On the Sensory Index, only `posai` (+0.108, *p* < .001), `negai` (+0.103, *p* < .001), and `growth` (-0.052, *p* = .038) reached statistical significance. Notably, representational versus abstract painting category did not moderate AI-label devaluation on either the Sensory (*p* = .383) or Meaning/Worth (*p* = .971) index.
+Viewer traits shift the meaning and worth slope in clear ways (Table 5; Figure 5). Devaluation on the Meaning/Worth Index is steeper for viewers higher in openness ($\beta_z$ = -0.081, *p* < .001), empathy (-0.058, *p* = .008), and growth mindset (-0.066, *p* = .002). Interaction terms are positive for fixed mindset (+0.058, *p* = .008), cognitive reflection (`crtcorrect`, +0.071, *p* = .001), and explicit AI attitudes (`posai` = +0.127, *p* < .001; `negai` = +0.136, *p* < .001). On the Sensory Index, only `posai` (+0.108, *p* < .001), `negai` (+0.103, *p* < .001), and `growth` (-0.052, *p* = .038) show *p* < .05. Representational versus abstract artwork type does not moderate either index (Sensory *p* = .383; Meaning/Worth *p* = .971).
 
 | Moderator | Meaning/Worth $\beta_{\text{int}}$ | *SE* | *p* | Sensory $\beta_{\text{int}}$ | *p* |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -190,29 +184,31 @@ Interaction analyses revealed systematic moderation by viewer dispositions, part
 
 ![Study 2 moderation coefficient plot showing standardized AI-label × moderator interactions on Meaning/Worth.](../audited_outputs/figures/fig_study2_moderation.png){#fig-study2-mod width=88%}
 
-### Parallel Mediation and Suppression Effect (RQ1 / H1)
+### Parallel Mediation and Suppression (RQ1 and H1)
 
-Cluster-bootstrap parallel mediation (`audited_outputs/tables/study2_ipd_mediation.csv`; Figure 6) revealed a striking suppression pattern. For the **Meaning/Worth Index** (total effect *c* = -0.393, 95% CI [-0.486, -0.302]), the largest indirect path operated through **perceived effort** (-0.337, **85.7%** of total effect, 95% CI [-0.398, -0.281]), followed by perceived emotion (-0.091, **23.2%**, 95% CI [-0.131, -0.053]) and story (-0.062, **15.9%**, 95% CI [-0.087, -0.040]). Because total indirect devaluation (-0.490) exceeded the total effect, the residual direct effect of the AI label turned **positive** (*c'* = **+0.097**, 95% CI [+0.054, +0.142]). The same pattern appeared even more strongly for the **Sensory Index** (*c* = -0.204; indirect effort = -0.249 [121.8%], story = -0.079 [38.5%], emotion = -0.067 [32.7%]; direct *c'* = **+0.190**, 95% CI [+0.122, +0.256]). Holding perceived effort, story, and emotional content constant, viewers rated AI-labeled images *higher* than human-labeled images—direct quantitative evidence that top-down disappointment originates from inferred creative deficit rather than an intrinsic dislike of the label itself.
+Cluster-bootstrap mediation reveals a sharp suppression effect (`audited_outputs/tables/study2_ipd_mediation.csv`; Figure 6). On the Meaning/Worth Index, the total label effect is *c* = -0.393 (95% CI [-0.486, -0.302]). Perceived effort accounts for the largest indirect share (-0.337, 85.7% of total, 95% CI [-0.398, -0.281]). Emotion is -0.091 (23.2%, 95% CI [-0.131, -0.053]) and story is -0.062 (15.9%, 95% CI [-0.087, -0.040]). Because total indirect loss (-0.490) is larger than the total drop, the residual direct effect is positive (*c'* = +0.097, 95% CI [+0.054, +0.142]).
+
+The Sensory Index displays the same reversal in stronger form. The total effect is *c* = -0.204, while effort is -0.249 (121.8%), story is -0.079 (38.5%), and emotion is -0.067 (32.7%). Once those three perceptions are held fixed, the direct label effect is +0.190 (95% CI [+0.122, +0.256]). AI-labeled works are rated higher when perceived effort, story, and emotion are equal. That pattern indicates that disappointment stems from assumed creative deficit rather than raw aversion to the AI tag.
 
 ![Study 2 participant-cluster bootstrap parallel mediation decomposing AI-label effects on the Meaning/Worth Index.](../audited_outputs/figures/fig_study2_ipd_mediation.png){#fig-study2-med width=88%}
 
 ---
 
-# Study 3: Bottom-Up Perceptual Artifact and Misalignment Decomposition (RichHF-18K)
+# Study 3: Bottom-Up Flaw and Alignment Decomposition in RichHF-18K
 
 ## Method
 
-Studies 1 and 2 isolate top-down attribution while holding visual artifacts constant. Study 3 examines the complementary **bottom-up pathway** using the complete **RichHF-18K** benchmark [@liang2024rich], comprising **17,760 AI-generated images** paired with Pick-a-Pic prompts (`Exploration/richhf_18k_with_images` via HTTP range Parquet column projection in `src/02_study3_richhf_bottomup.py`, extracting scores and text prompts across all eight train/validation/test shards without storing copyrighted image pixels).
+Studies 1 and 2 isolate top-down attribution while holding pixels fixed. Study 3 examines the bottom-up path using the full RichHF-18K dataset [@liang2024rich], which contains 17,760 AI-generated images paired with Pick-a-Pic prompts. Scores and prompt text are projected across all eight train, validation, and test Parquet shards (`Exploration/richhf_18k_with_images`) via HTTP byte-range requests in `src/02_study3_richhf_bottomup.py`, so no raw image pixels are stored locally.
 
-In the official RichHF-18K schema, **all four human-annotated scores are coded higher-is-better**: higher `artifact_score` indicates *fewer* visual artifacts, higher `misalignment_score` indicates *better* text–image alignment, higher `aesthetics_score` indicates stronger visual appeal, and higher `overall_score` reflects greater overall quality. We evaluated: (1) HC3-robust ordinary least squares (OLS) regression predicting `overall_score` from the three predictors (raw and z-standardized scales); (2) exact **Shapley/LMG** $R^2$ variance decomposition over all $2^3$ predictor subsets with **2,000 bootstrap resamples** for 95% CIs; (3) **B-spline nonlinear regression** comparing spline fit against linear fit ($\Delta R^2$) to test thresholded penalty hypotheses (**H4**); and (4) **prompt-category stratification** using deterministic YAML keyword rules (`art_illustration`, `portrait_human`, `photorealistic_commercial`, and `other`).
+All four RichHF-18K scores are coded so that higher values are better. A higher `artifact_score` means fewer visual flaws, a higher `misalignment_score` means better text-image fit, a higher `aesthetics_score` means stronger appeal, and a higher `overall_score` means higher total quality. Four steps are run: (1) HC3-adjusted ordinary least squares (OLS) on raw and z-standardized scales; (2) exact Shapley/LMG $R^2$ decomposition over all $2^3$ subsets with 2,000 bootstrap draws; (3) B-spline curves compared with linear fits ($\Delta R^2$) to check for cliff effects in H4; and (4) prompt-genre stratification using fixed YAML keyword rules (`art_illustration`, `portrait_human`, `photorealistic_commercial`, and `other`).
 
 ## Results
 
-### Linear Predictors and Exact Shapley/LMG Decomposition
+### Regression and Exact Shapley/LMG Share
 
-The three bottom-up perceptual dimensions explained **87.46%** of total variance in `overall_score` ($R^2$ = 0.8746, adjusted $R^2$ = 0.8746, *N* = 17,760; Table 6). In HC3-robust standardized regression, **prompt misalignment** exhibited the largest partial association ($\beta_z$ = **0.528**, *SE* = 0.004, 95% CI [0.520, 0.535], *p* < 10^-300^), closely followed by **visual artifacts** ($\beta_z$ = **0.475**, *SE* = 0.005, 95% CI [0.466, 0.485], *p* < 10^-300^). Pure **aesthetics** carried a substantially smaller partial coefficient ($\beta_z$ = **0.186**, *SE* = 0.005, 95% CI [0.176, 0.196], *p* = 1.44 × 10^-270^).
+Together, the three predictors explain 87.46% of variance in `overall_score` ($R^2$ = 0.8746, adjusted $R^2$ = 0.8746, *N* = 17,760; Table 6). In HC3 standardized OLS, prompt misalignment has the largest partial slope ($\beta_z$ = 0.528, *SE* = 0.004, 95% CI [0.520, 0.535], *p* < 10^-300^). Visual flaws are close behind ($\beta_z$ = 0.475, *SE* = 0.005, 95% CI [0.466, 0.485], *p* < 10^-300^). Pure aesthetics has a much smaller partial slope ($\beta_z$ = 0.186, *SE* = 0.005, 95% CI [0.176, 0.196], *p* = 1.44 × 10^-270^).
 
-Accounting for predictor intercorrelation via exact Shapley/LMG decomposition (Figure 7), explained variance divided into **36.66%** for misalignment ($R^2$ = 0.321, 95% CI [0.314, 0.327]), **32.20%** for aesthetics ($R^2$ = 0.282, 95% CI [0.277, 0.286]), and **31.15%** for artifacts ($R^2$ = 0.272, 95% CI [0.267, 0.277]). Combined, **defect-related dimensions (misalignment + artifacts) accounted for 67.80% of explained variance**.
+When predictor overlap is shared through exact Shapley/LMG (Figure 7), the variance shares are 36.66% for misalignment ($R^2$ = 0.321, 95% CI [0.314, 0.327]), 32.20% for aesthetics ($R^2$ = 0.282, 95% CI [0.277, 0.286]), and 31.15% for artifacts ($R^2$ = 0.272, 95% CI [0.267, 0.277]). Taken as a pair, the two defect measures account for 67.80% of explained variance.
 
 | Predictor | $b_{\text{raw}}$ | $\beta_{\text{std}}$ | 95% CI ($\beta_{\text{std}}$) | Shapley $R^2$ | Share (%) | 95% CI (Shapley $R^2$) |
 | :--- | ---: | ---: | :--- | ---: | ---: | :--- |
@@ -220,19 +216,19 @@ Accounting for predictor intercorrelation via exact Shapley/LMG decomposition (F
 | Artifact score | 0.367 | 0.475 | [0.466, 0.485] | 0.272 | 31.1 | [0.267, 0.277] |
 | Aesthetics score | 0.188 | 0.186 | [0.176, 0.196] | 0.282 | 32.2 | [0.277, 0.286] |
 
-: Table 6. Study 3 HC3-robust OLS and exact Shapley/LMG decomposition on RichHF-18K (*N* = 17,760, total $R^2$ = .875; `audited_outputs/tables/study3_regression.csv`, `study3_shapley_lmg.csv`).
+: Table 6. Study 3 HC3 OLS and exact Shapley/LMG decomposition on RichHF-18K (*N* = 17,760, total $R^2$ = .875; `audited_outputs/tables/study3_regression.csv`, `study3_shapley_lmg.csv`).
 
 ![Study 3 exact Shapley/LMG variance decomposition of overall image quality in RichHF-18K (N = 17,760; 2,000 bootstrap resamples).](../audited_outputs/figures/fig_study3_shapley.png){#fig-study3-shapley width=80%}
 
-### Functional Form (Nonlinearity Check)
+### Nonlinearity Check
 
-Contrary to a sharp cliff-threshold expectation in **H4**, B-spline models added negligible explanatory power over linear specifications (`audited_outputs/tables/study3_nonlinear_summary.csv`; Figure 8): $\Delta R^2$ = **0.00010** for `artifact_score` (spline $R^2$ = 0.8747) and $\Delta R^2$ = **0.00037** for `misalignment_score` (spline $R^2$ = 0.8750). Thus, human annotators penalize artifacts and misalignment in a largely monotonic, approximately linear fashion across the full quality spectrum rather than applying an abrupt binary rejection threshold.
+Contrary to a sharp threshold expectation inside H4, B-spline terms add almost no fit over linear slopes (`audited_outputs/tables/study3_nonlinear_summary.csv`; Figure 8). The gain is $\Delta R^2$ = 0.00010 for `artifact_score` (spline $R^2$ = 0.8747) and $\Delta R^2$ = 0.00037 for `misalignment_score` (spline $R^2$ = 0.8750). Annotators reduce overall scores in a steady, nearly linear way across the full range rather than applying a sudden cutoff.
 
 ![Study 3 B-spline partial-effect curves for artifact and misalignment scores controlling for remaining predictors at sample means.](../audited_outputs/figures/fig_study3_nonlinear_penalty.png){#fig-study3-nl width=92%}
 
-### Prompt-Category Stratification
+### Prompt-Genre Stratification
 
-Stratifying RichHF-18K by prompt genre confirmed systematic context sensitivity in **H4** (Table 7; Figure 9). Consistent with expectations about heightened anatomical and realism scrutiny, the relative variance share of **visual artifacts** increased by **2.4 percentage points**, rising from **29.9%** in `art_illustration` (*n* = 1,160) to **32.3%** in both `photorealistic_commercial` (*n* = 2,899) and `portrait_human` (*n* = 2,897). Conversely, **prompt misalignment** dominated artistic/illustrative prompts most strongly (**39.4%** share in `art_illustration` vs. **34.4%** in `portrait_human`).
+Genre stratification supports the context claim in H4 (Table 7; Figure 9). Visual flaw share is 29.9% in `art_illustration` (*n* = 1,160), and it rises by 2.4 percentage points to 32.3% in both `photorealistic_commercial` (*n* = 2,899) and `portrait_human` (*n* = 2,897). Prompt misalignment shows the opposite pattern: its share is highest in `art_illustration` (39.4%) and lowest in `portrait_human` (34.4%).
 
 | Prompt Category | *n* | Total $R^2$ | Misalignment (%) | Aesthetics (%) | Artifact (%) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -249,29 +245,26 @@ Stratifying RichHF-18K by prompt genre confirmed systematic context sensitivity 
 
 # General Discussion
 
-## Integrating Top-Down Attribution and Bottom-Up Defects
+## Two Separate Paths Behind Negative Reactions
 
-Synthesizing three open empirical sources resolves an apparent contradiction in research on AI-generated imagery. **People do not inherently dislike the visual appearance of AI-generated images.** Across blind benchmarks in Study 1, participants reliably preferred actual AI artworks over human-created artworks (*g* = +1.121), echoing recent perceptual findings [@grassini2024understanding; @hees2025human]. Dislike emerges through two separable mechanisms:
+Across three open data sources, the evidence explains why prior findings look contradictory. People do not simply dislike how AI images look. In Study 1 blind benchmarks, actual AI works are rated higher than human works (*g* = +1.121), which matches recent perceptual reports [@grassini2024understanding; @hees2025human]. Negative evaluations arise from two separate sources.
 
-1. **Top-down attribution disappointment (Studies 1–2):** When AI authorship is disclosed or inferred, evaluations fall sharply (*g* = -0.432), with meaning and worth penalized nearly twice as heavily as sensory liking or beauty (**H2** confirmed both meta-analytically, $Q_{\text{between}}$ = 4.04, *p* = .0445, and within participant microdata, $\beta_{\text{int}}$ = -0.189, *p* < .001). Critically, parallel mediation reveals strong statistical suppression: **perceived effort erosion** explains 85.7% of meaning/worth devaluation, alongside emotion (23.2%) and story (15.9%). Once these perceived creative inputs are held constant, the residual direct effect of the AI label flips *positive* (*c'* = +0.097 on meaning/worth; *c'* = +0.190 on sensory ratings). This confirms that label-induced aversion reflects an effort-and-meaning attribution deficit rather than reflexive hostility to the word "AI" [@bellaiche2023humans; @millet2023defending].
-2. **Bottom-up defect dissatisfaction (Study 3):** Outside controlled laboratory sets where images are curated to look flawless, real-world AI outputs remain vulnerable to semantic and visual failures. Across 17,760 images in RichHF-18K, prompt misalignment (36.7%) and rendering artifacts (31.1%) dominate explained variance in overall quality (67.8% combined), far outstripping raw aesthetics in standardized partial regression ($\beta_z$ = 0.528 and 0.475 vs. 0.186). Crucially, defect penalties operate approximately linearly rather than via a sharp cliff, and **artifact penalties intensify in human portraits and photorealistic commercial images** (32.3% vs. 29.9% in art/illustration), where viewers maintain stricter verisimilitude expectations.
+The first source is top-down attribution disappointment (Studies 1 and 2). Once AI authorship is labeled or suspected, scores fall (*g* = -0.432). Meaning and worth fall nearly twice as far as liking and beauty, both across published studies ($Q_{\text{between}}$ = 4.04, *p* = .0445) and inside raw participant data ($\beta_{\text{int}}$ = -0.189, *p* < .001). In parallel mediation, perceived effort accounts for 85.7% of the meaning/worth drop, emotion is 23.2%, and story is 15.9%. When those three cues are held constant, the direct label effect is positive (*c'* = +0.097 on meaning/worth; *c'* = +0.190 on sensory ratings). That suppression pattern suggests that the label penalty is driven by assumed loss of human effort and intent rather than reflex dislike of the word AI [@bellaiche2023humans; @millet2023defending].
 
-## Practical Implications for HCI and Disclosure Design
+The second source is bottom-up defect dissatisfaction (Study 3). Real-world outputs are not curated like lab stimuli. Across 17,760 RichHF-18K images, misalignment (36.7%) and visual flaws (31.1%) represent 67.8% of explained variance in overall quality. Their standardized partial slopes (0.528 and 0.475) are more than twice as large as pure aesthetics (0.186). Because spline gains are tiny ($\Delta R^2 \le 0.00037$), penalties act steadily across quality levels rather than via one sharp threshold. Flaw sensitivity is highest in human portraits and photorealistic commercial images (32.3% vs. 29.9% for art), where viewers expect higher realism.
 
-These dual pathways carry distinct design implications for platforms, creative tools, and regulators:
+## Implications for Disclosure and System Design
 
-- **Process transparency matters more than binary labeling.** Because perceived effort mediates over four-fifths of meaning/worth disappointment, bare "AI-generated" badges invite maximal devaluation by signaling zero human labor. Where human–AI co-creation occurs, documenting iterative creative choices, prompt engineering, curation, and post-processing effort may calibrate attribution more accurately than binary origin tags.
-- **Model alignment and artifact reduction address separate failure modes.** Even if attribution bias were eliminated, user dissatisfaction in deployed text-to-image systems would remain strongly driven by prompt misalignment and local rendering defects. Improving compositional faithfulness yields the highest marginal return in artistic/illustrative prompts, while eliminating anatomical and pixel artifacts yields its largest relative payoff in portraits and commercial photography.
-- **Audience framing moderates reception.** Because openness, empathy, and mindset systematically alter the steepness of meaning/worth devaluation (Study 2), communication strategies aimed at art-engaged communities must address human intentionality and narrative agency rather than technical pixel quality alone [@demmer2023does; @zhang2026will].
+These two paths point to distinct actions for designers and platforms. First, binary "AI-generated" tags signal zero human labor and invite large meaning and worth drops. When people co-create with AI tools, showing the actual workflow, iteration steps, curation, and editing effort is more informative than a bare origin badge. Second, removing stigma alone will not solve user disappointment with flawed outputs. For art and illustration tasks, prompt faithfulness yields the largest relative gain, whereas portrait and commercial photo tools gain most from reducing local visual flaws. Third, because openness, empathy, and mindset shift meaning/worth penalties (Study 2), communication aimed at art-focused audiences needs to address intent and authorship alongside image quality [@demmer2023does; @zhang2026will].
 
-## Limitations and Directions for Future Work
+## Limitations
 
-Several methodological constraints merit explicit acknowledgment. First, Study 1 prioritized strict open-access numerical traceability (Europe PMC full-text XML and OSF raw CSVs), restricting coded effects to 23 effect sizes across five experiments from four unique DOIs; future updates incorporating paywalled correlation matrices (e.g., expanding the R `metaSEM` script in `src/04_study1_meta_masem.R`) will strengthen multi-study Stage-1 TSSEM generalizability beyond the current Bellaiche Study 2 IPD prototype. Second, Study 2 re-analyzed one cross-sectional MTurk experiment (*N* = 148); replicating the suppression effect with longitudinal, cross-cultural, and post-disclosure ("surprise reveal") designs would distinguish *a priori* label bias from expectancy-disconfirmation disappointment. Third, RichHF-18K annotators evaluated known AI-generated images without a blind human-art control arm, preventing direct causal comparison of top-down and bottom-up effect sizes on a common scale. Finally, keyword-based prompt stratification is necessarily heuristic and could be refined with validated visual content classifiers in future work.
+Several limitations apply to these estimates. First, Study 1 restricts coding to sources with full numeric traceability (Europe PMC open-access XML and OSF raw CSVs), so the meta-analysis covers 23 effects across five experiments and four DOIs. Adding paywalled correlation matrices to `src/04_study1_meta_masem.R` will allow a broader multi-study Stage-1 TSSEM beyond the current Study 2 IPD prototype. Second, Study 2 re-analyzes one cross-sectional MTurk sample (*N* = 148). Longitudinal and surprise-reveal designs are needed to test whether post-hoc disclosure produces a different gap than upfront labeling. Third, RichHF-18K annotators knew all images are AI-generated and had no blind human control arm, so top-down and bottom-up scales are not directly exchangeable. Finally, keyword-based prompt grouping is heuristic and can be improved with validated image classifiers.
 
 ---
 
 # Conclusion
 
-Dislike toward AI-generated images is neither a purely visual rejection nor a monolithic anti-technology reflex. Integrating meta-analytic synthesis (Study 1), mixed-effects individual participant re-analysis (Study 2), and large-scale preference decomposition across 17,760 images (Study 3) shows that **blind visual preference favors AI imagery (*g* = +1.121)**, whereas **disclosure triggers meaning-heavy devaluation (*g* = -0.432; *g* = -0.560 on meaning/worth)** driven overwhelmingly by perceived effort erosion. Once AI authorship is known in real-world deployments, overall quality dissatisfaction shifts to **prompt misalignment (36.7%) and visual artifacts (31.1%)**, with heightened artifact sensitivity in portrait and photorealistic commercial imagery. Accounting for both pathways clarifies prior inconsistencies and establishes a reproducible foundation for studying human evaluation of synthetic media.
+Dislike of AI-generated images is not a single effect. Across a meta-analysis (Study 1), raw participant data (Study 2), and 17,760 open preference ratings (Study 3), blind viewing favors AI images (*g* = +1.121), while AI labels trigger meaning-heavy drops (*g* = -0.432; *g* = -0.560 on meaning/worth) that are mediated mainly by perceived effort. Once authorship is known in real-world use, quality loss is driven primarily by prompt misalignment (36.7%) and visual flaws (31.1%), with higher flaw sensitivity in portraits and photorealistic ads. Separating attribution bias from visual defects reconciles prior mixed results and gives researchers a transparent, reproducible baseline for future studies.
 
 # References

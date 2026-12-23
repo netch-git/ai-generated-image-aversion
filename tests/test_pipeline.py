@@ -113,6 +113,12 @@ class TestPipelineComponents(unittest.TestCase):
         leak_errs = self.audit.audit_text(leaked, abstract_max_words=250, blind=True, sensitive_tokens=["Koichi Yamane"])
         self.assertTrue(any("Double-blind leak" in e for e in leak_errs))
 
+        low_copula_abs = " ".join(["Models evaluate visual stimuli across cohorts without copulas."] * 14)
+        low_cop_qmd = f"---\ntitle: T\nabstract: {low_copula_abs}\n---\n\n# Intro\n\nCrucially, results differ."
+        low_errs = self.audit.audit_text(low_cop_qmd, abstract_max_words=250, blind=False)
+        self.assertTrue(any("Gen-1 AI marker" in e and "crucially" in e for e in low_errs))
+        self.assertTrue(any("copula density" in e for e in low_errs))
+
     def test_apply_metadata_toggles_blind_and_preprint(self) -> None:
         sample = "---\ntitle: Study\nsubtitle: Draft\nauthor:\n  - name: X\n    affiliation: Y\n---\n\n# Body\n"
         blind_profile = {

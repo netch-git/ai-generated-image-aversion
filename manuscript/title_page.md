@@ -1,6 +1,6 @@
 # Title Page
 
-**Title:** Why Do People Dislike AI-Generated Images? Decomposing Perceptual Artifacts and Attribution-Driven Disappointment via Meta-Analytic Structural Equation Modeling and Large-Scale Open Preference Data
+**Title:** Perceptual Artifacts and Attribution Disappointment in Human Evaluations of AI-Generated Images
 
 **Short Running Title:** Dual-Pathway Decomposition of AI Image Aversion
 
