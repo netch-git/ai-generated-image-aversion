@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it using the metadata below."
-title: "Why Do People Dislike AI-Generated Images? Decomposing Perceptual Artifacts and Attribution-Driven Disappointment via Meta-Analytic Structural Equation Modeling and Large-Scale Open Preference Data"
+title: "Perceptual Artifacts and Attribution Disappointment in Human Evaluations of AI-Generated Images"
 type: software
 authors:
   - family-names: Yamane

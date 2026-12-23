@@ -1,6 +1,6 @@
-# Why Do People Dislike AI-Generated Images? Decomposing Perceptual Artifacts and Attribution-Driven Disappointment via Meta-Analytic Structural Equation Modeling and Large-Scale Open Preference Data
+# Perceptual Artifacts and Attribution Disappointment in Human Evaluations of AI-Generated Images
 
-Replication package and submission archive for: **Koichi Yamane** (Independent Researcher, Japan; ORCID: 0009-0007-8227-5727). *Why Do People Dislike AI-Generated Images? Decomposing Perceptual Artifacts and Attribution-Driven Disappointment via Meta-Analytic Structural Equation Modeling and Large-Scale Open Preference Data* (2026).
+Replication package and submission archive for: **Koichi Yamane** (Independent Researcher, Japan; ORCID: 0009-0007-8227-5727). *Perceptual Artifacts and Attribution Disappointment in Human Evaluations of AI-Generated Images* (2026).
 
 > **日本語仮タイトル**：なぜ人はAI生成画像に失望するのか？―視覚的違和感と帰属バイアスを分解するメタ分析構造方程式モデリング（MASEM）および大規模公開データ統合解析―  
 > **基本テンプレート**：[`netch-git/paper-template`](https://github.com/netch-git/paper-template)  
