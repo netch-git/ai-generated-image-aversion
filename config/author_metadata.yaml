@@ -1,0 +1,24 @@
+preprint:
+  subtitle: "Preprint"
+  authors:
+    - name: "Koichi Yamane"
+      affiliation: "Independent Researcher, Japan"
+      orcid: "0009-0007-8227-5727"
+  acknowledgements: "No external funding was received for this research."
+  repository_url: "https://github.com/netch-git/ai-generated-image-aversion"
+
+blind:
+  subtitle: "Anonymized Manuscript for Double-Anonymous Peer Review"
+  authors:
+    - name: "Anonymous Author(s)"
+      affiliation: "[Affiliation Removed for Peer Review]"
+      orcid: ""
+  acknowledgements: "[Acknowledgements Removed for Peer Review]"
+  repository_url: "[Repository URL Removed for Peer Review]"
+
+sensitive_tokens:
+  - "Koichi Yamane"
+  - "Yamane"
+  - "0009-0007-8227-5727"
+  - "netch-git"
+  - "ai-generated-image-aversion"

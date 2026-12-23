@@ -5,6 +5,27 @@ project:
   mode: "pilot"  # "pilot" or "full"
   random_seed: 42
 
+target_journal:
+  name: "Computers in Human Behavior"
+  publisher: "Elsevier"
+  oa_route: "Subscription (USD 0 APC)"
+  abstract_max_words: 250
+  citation_style: "APA 7th"
+  double_blind: true
+  highlights_min: 3
+  highlights_max: 5
+  highlight_max_chars: 85
+
+execution_limits:
+  pilot:
+    openalex_max_records: 25
+    study3_sample_n: 500
+    bootstrap_n: 200
+  full:
+    openalex_max_records: 2000
+    study3_sample_n: null
+    bootstrap_n: 2000
+
 literature_search:
   publication_year_min: 2017
   publication_year_max: 2026
@@ -15,6 +36,10 @@ literature_search:
     - "ACM Digital Library"
     - "OpenAlex API (filter + select)"
     - "PsyArXiv / arXiv"
+  openalex_filter_terms:
+    - '("AI-generated art" OR "AI art" OR "AI-generated image" OR "artificial intelligence art" OR "computer-generated art")'
+    - '("aesthetic" OR "liking" OR "beauty" OR "preference" OR "aversion" OR "bias" OR "devaluation" OR "disappointment" OR "creativity" OR "authenticity" OR "awe")'
+    - '("human-made" OR "human-created" OR "human artist" OR "label" OR "authorship" OR "source attribution")'
   query_terms:
     intervention:
       - "AI-generated art*"
@@ -44,10 +69,65 @@ literature_search:
       - "authorship"
       - "source attribution"
 
+anchor_dois:
+  - "10.1186/s41235-023-00499-6"  # Bellaiche et al. (2023)
+  - "10.1037/aca0000833"          # de Rooij (2025)
+  - "10.1038/s41598-024-54294-4"  # Grassini & Koivisto (2024)
+  - "10.1038/s41598-023-45202-3"  # Horton Jr. et al. (2023)
+  - "10.1016/j.chb.2023.107707"   # Millet et al. (2023)
+
 eligibility:
   include: "Human evaluation experiments/surveys on visual images reporting AI-vs-human label effect size (Hedges' g convertible) or correlation matrix R (2017-2026)"
   exclude: "Text/music/video-only studies; surveys without visual stimuli; automated ML metrics without human evaluation"
   double_coding_min_kappa: 0.80
+
+prompt_categories:
+  art_illustration:
+    - "painting"
+    - "oil painting"
+    - "watercolor"
+    - "illustration"
+    - "digital art"
+    - "concept art"
+    - "anime"
+    - "sketch"
+    - "drawing"
+    - "artwork"
+    - "artistic"
+    - "abstract art"
+    - "surreal"
+  portrait_human:
+    - "portrait"
+    - "woman"
+    - "man"
+    - "girl"
+    - "boy"
+    - "person"
+    - "people"
+    - "face"
+    - "hand"
+    - "hands"
+    - "selfie"
+    - "human"
+    - "model"
+    - "actor"
+    - "actress"
+  photorealistic_commercial:
+    - "photo"
+    - "photograph"
+    - "photorealistic"
+    - "realistic"
+    - "dslr"
+    - "8k"
+    - "product"
+    - "logo"
+    - "poster"
+    - "banner"
+    - "interior"
+    - "architecture"
+    - "design"
+    - "commercial"
+    - "advertisement"
 
 open_datasets:
   richhf_18k:
@@ -66,7 +146,7 @@ open_datasets:
 
 analysis:
   r_packages: ["metafor", "metaSEM", "clubSandwich", "lme4"]
-  python_packages: ["pandas", "statsmodels", "scipy"]
+  python_packages: ["pandas", "statsmodels", "scipy", "scikit-learn", "pyarrow"]
   study1_meta: "three_level_reml_cr2_and_tssem"
   study2_ipd: "crossed_random_effects_model"
-  study3_bottom_up: "ols_gam_shapley_lmg"
+  study3_bottom_up: "ols_spline_shapley_lmg"
