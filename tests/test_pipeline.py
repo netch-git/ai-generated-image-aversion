@@ -137,6 +137,39 @@ class TestPipelineComponents(unittest.TestCase):
         self.assertEqual(len(entries), 1)
         self.assertEqual(entries[0]["doi"], "10.1186/s41235-023-00499-6")
 
+    def test_harmonize_bellaiche_study2_and_h2_asymmetry(self) -> None:
+        study2 = _load_module("study2", "src/03_study2_ipd_reanalysis.py")
+        rng = np.random.default_rng(42)
+        rows = []
+        for pid in range(1, 21):
+            for s in range(1, 7):
+                ai = 1 if s % 2 == 0 else 0
+                rows.append(
+                    {
+                        "ResponseId": pid,
+                        "ImageNum": s,
+                        "Mancheck": "AI" if ai else "Human",
+                        "paintType": "R" if s <= 3 else "A",
+                        "like": 4 - 0.3 * ai + rng.normal(0, 0.5),
+                        "beauty": 4 - 0.3 * ai + rng.normal(0, 0.5),
+                        "profound": 4 - 0.9 * ai + rng.normal(0, 0.5),
+                        "worth": 4 - 1.0 * ai + rng.normal(0, 0.5),
+                        "meaningful": 4 - 0.8 * ai + rng.normal(0, 0.5),
+                        "effort": 4 - 1.1 * ai + rng.normal(0, 0.5),
+                        "story": 3.5 - 0.5 * ai + rng.normal(0, 0.5),
+                        "emo": 3.5 - 0.4 * ai + rng.normal(0, 0.5),
+                    }
+                )
+        raw = pd.DataFrame(rows)
+        harm = study2.harmonize_bellaiche_study2(raw)
+        self.assertIn("ai_label", harm.columns)
+        self.assertIn("sensory_index", harm.columns)
+        self.assertIn("meaning_worth_index", harm.columns)
+        h2 = study2.fit_h2_domain_asymmetry(harm)
+        self.assertFalse(h2.empty)
+        inter = float(h2.loc[h2["term"] == "ai_label:is_meaning_worth", "estimate"].iloc[0])
+        self.assertLess(inter, 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

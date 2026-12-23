@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-23T05:49:24.335763+00:00",
+  "timestamp_utc": "2026-12-23T06:31:43.317524+00:00",
   "mode": "full",
   "http_status": 200,
   "filter": "publication_year:2017-2026,type:article|preprint,title_and_abstract.search:(\"AI-generated art\" OR \"AI art\" OR \"AI-generated image\" OR \"artificial intelligence art\" OR \"computer-generated art\") AND (\"aesthetic\" OR \"liking\" OR \"beauty\" OR \"preference\" OR \"aversion\" OR \"bias\" OR \"devaluation\" OR \"disappointment\" OR \"creativity\" OR \"authenticity\" OR \"awe\") AND (\"human-made\" OR \"human-created\" OR \"human artist\" OR \"label\" OR \"authorship\" OR \"source attribution\")",
@@ -8,7 +8,7 @@
   "records_retrieved": 261,
   "pages_fetched": 2,
   "api_key_used": true,
-  "anchor_dois_verified": 5,
+  "anchor_dois_verified": 9,
   "anchor_dois_failed": [],
   "references_bib_path": "manuscript/references.bib"
 }

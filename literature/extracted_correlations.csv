@@ -1,0 +1,11 @@
+study_id,doi,n,var1,var2,r,level
+Bellaiche_2023_S2_IPD,10.1186/s41235-023-00499-6,148,label,effort,-0.5835870107990836,participant_condition_aggregated
+Bellaiche_2023_S2_IPD,10.1186/s41235-023-00499-6,148,label,creativity,-0.20155388105251132,participant_condition_aggregated
+Bellaiche_2023_S2_IPD,10.1186/s41235-023-00499-6,148,label,narrativity,-0.1875891036701019,participant_condition_aggregated
+Bellaiche_2023_S2_IPD,10.1186/s41235-023-00499-6,148,label,eval,-0.2269812789526831,participant_condition_aggregated
+Bellaiche_2023_S2_IPD,10.1186/s41235-023-00499-6,148,effort,creativity,0.6565074617370403,participant_condition_aggregated
+Bellaiche_2023_S2_IPD,10.1186/s41235-023-00499-6,148,effort,narrativity,0.5991245262496359,participant_condition_aggregated
+Bellaiche_2023_S2_IPD,10.1186/s41235-023-00499-6,148,effort,eval,0.6916126752614615,participant_condition_aggregated
+Bellaiche_2023_S2_IPD,10.1186/s41235-023-00499-6,148,creativity,narrativity,0.8844610488421415,participant_condition_aggregated
+Bellaiche_2023_S2_IPD,10.1186/s41235-023-00499-6,148,creativity,eval,0.8281655431913515,participant_condition_aggregated
+Bellaiche_2023_S2_IPD,10.1186/s41235-023-00499-6,148,narrativity,eval,0.8156540274114635,participant_condition_aggregated

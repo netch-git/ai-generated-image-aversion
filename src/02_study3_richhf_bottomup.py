@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import io
 import itertools
 import re
 import sys
@@ -25,6 +26,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
+import requests
 import statsmodels.api as sm
 from statsmodels.gam.api import BSplines
 
@@ -32,10 +35,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.utils import ensure_dirs, load_config, set_seed
+from src.utils import HTTP_TIMEOUT, ensure_dirs, load_config, set_seed
 
 FEATURE_COLS = ["aesthetics_score", "artifact_score", "misalignment_score"]
 TARGET_COL = "overall_score"
+HF_RICHHF_PARQUET_API = "https://huggingface.co/api/datasets/Exploration/richhf_18k_with_images/parquet"
+HF_PROJECTED_COLS = ["filename", "aesthetics_score", "artifact_score", "misalignment_score", "overall_score", "caption"]
 
 
 def parse_richhf_tfrecords(tfrecord_dir: Path, out_parquet: Path, max_records: int | None = None) -> pd.DataFrame:
@@ -102,6 +107,73 @@ def parse_richhf_tfrecords(tfrecord_dir: Path, out_parquet: Path, max_records: i
     df = pd.DataFrame(rows)
     out_parquet.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(out_parquet, index=False)
+    return df
+
+
+class _HTTPSeekableFile(io.RawIOBase):
+    """Minimal seekable HTTP range-request reader for Parquet column projection."""
+
+    def __init__(self, url: str, session: requests.Session | None = None) -> None:
+        self.url = url
+        self.sess = session or requests.Session()
+        h = self.sess.head(url, allow_redirects=True, timeout=HTTP_TIMEOUT)
+        h.raise_for_status()
+        self.size = int(h.headers["Content-Length"])
+        self.pos = 0
+        self.bytes_read = 0
+
+    def readable(self) -> bool:
+        return True
+
+    def seekable(self) -> bool:
+        return True
+
+    def tell(self) -> int:
+        return self.pos
+
+    def seek(self, offset: int, whence: int = 0) -> int:
+        if whence == 0:
+            self.pos = offset
+        elif whence == 1:
+            self.pos += offset
+        elif whence == 2:
+            self.pos = self.size + offset
+        return self.pos
+
+    def read(self, n: int = -1) -> bytes:
+        end = self.size - 1 if (n == -1 or self.pos + n > self.size) else self.pos + n - 1
+        if self.pos > end:
+            return b""
+        r = self.sess.get(self.url, headers={"Range": f"bytes={self.pos}-{end}"}, timeout=HTTP_TIMEOUT * 2)
+        r.raise_for_status()
+        data = r.content
+        self.pos += len(data)
+        self.bytes_read += len(data)
+        return data
+
+
+def fetch_richhf_with_prompts_hf(out_parquet: Path) -> pd.DataFrame:
+    """Fetch only score + prompt columns from Exploration/richhf_18k_with_images via range requests."""
+    sess = requests.Session()
+    meta_resp = sess.get(HF_RICHHF_PARQUET_API, timeout=HTTP_TIMEOUT)
+    meta_resp.raise_for_status()
+    splits = meta_resp.json().get("default", {})
+
+    frames: list[pd.DataFrame] = []
+    total_mb = 0.0
+    for split_name, urls in splits.items():
+        for url in urls:
+            hf = _HTTPSeekableFile(url, session=sess)
+            pf = pq.ParquetFile(hf)
+            part = pf.read(columns=HF_PROJECTED_COLS).to_pandas()
+            part["split"] = split_name
+            frames.append(part)
+            total_mb += hf.bytes_read / 1e6
+
+    df = pd.concat(frames, ignore_index=True).rename(columns={"caption": "prompt"})
+    out_parquet.parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(out_parquet, index=False)
+    print(f"[02_study3_richhf_bottomup] Projected {len(df)} rows across {len(frames)} shards ({total_mb:.2f} MB transferred).")
     return df
 
 
@@ -320,6 +392,40 @@ def plot_nonlinear_curves(curves: dict[str, pd.DataFrame], out_path: Path) -> No
     plt.close(fig)
 
 
+def plot_stratified_shapley(strat_df: pd.DataFrame, out_path: Path) -> None:
+    """Save 300 DPI stacked bar chart comparing Shapley/LMG R^2 shares across prompt categories."""
+    if strat_df.empty:
+        return
+    sub = strat_df.sort_values("n", ascending=False).copy()
+    labels = [f"{c.replace('_', ' ').title()}\n(n={int(n)})" for c, n in zip(sub["prompt_category"], sub["n"])]
+    aes = sub["share_pct_aesthetics_score"].to_numpy()
+    art = sub["share_pct_artifact_score"].to_numpy()
+    mis = sub["share_pct_misalignment_score"].to_numpy()
+
+    x = np.arange(len(sub))
+    fig, ax = plt.subplots(figsize=(max(6.8, 1.45 * len(sub)), 4.2), dpi=300)
+    ax.bar(x, mis, color="#D69E2E", edgecolor="#1A202C", linewidth=0.6, label="Misalignment")
+    ax.bar(x, art, bottom=mis, color="#C53030", edgecolor="#1A202C", linewidth=0.6, label="Artifact")
+    ax.bar(x, aes, bottom=mis + art, color="#2B6CB0", edgecolor="#1A202C", linewidth=0.6, label="Aesthetics")
+
+    for i in range(len(sub)):
+        ax.text(i, mis[i] / 2.0, f"{mis[i]:.1f}%", ha="center", va="center", fontsize=8, fontweight="bold", color="#1A202C")
+        ax.text(i, mis[i] + art[i] / 2.0, f"{art[i]:.1f}%", ha="center", va="center", fontsize=8, fontweight="bold", color="white")
+        ax.text(i, mis[i] + art[i] + aes[i] / 2.0, f"{aes[i]:.1f}%", ha="center", va="center", fontsize=8, fontweight="bold", color="white")
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels)
+    ax.set_ylabel("Share of Explained Variance (% of Total R²)")
+    ax.set_ylim(0, 108)
+    ax.set_title("Study 3: Bottom-Up Relative Importance by Prompt Category")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3, frameon=False)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
 def run_analysis(df: pd.DataFrame, config: dict[str, Any], mode: str, tables_dir: Path, figures_dir: Path) -> None:
     """Run full Study 3 analysis and write audited CSV tables and 300 DPI figures."""
     req_cols = FEATURE_COLS + [TARGET_COL]
@@ -370,7 +476,10 @@ def run_analysis(df: pd.DataFrame, config: dict[str, Any], mode: str, tables_dir
             row[f"shapley_{f}"] = sh[f]
             row[f"share_pct_{f}"] = (100.0 * sh[f] / tot) if tot > 0 else 0.0
         strat_rows.append(row)
-    pd.DataFrame(strat_rows).to_csv(tables_dir / "study3_stratified.csv", index=False)
+    strat_df = pd.DataFrame(strat_rows)
+    strat_df.to_csv(tables_dir / "study3_stratified.csv", index=False)
+    if not strat_df.empty and set(strat_df["prompt_category"]) != {"unspecified"}:
+        plot_stratified_shapley(strat_df, figures_dir / "fig_study3_stratified.png")
 
 
 def parse_args() -> argparse.Namespace:
@@ -379,7 +488,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--config", type=Path, default=None)
     parser.add_argument("--input-parquet", type=Path, default=None, help="Pre-extracted RichHF-18K parquet")
     parser.add_argument("--parse-tfrecord-dir", type=Path, default=None, help="Optional dir with RichHF-18K .tfrecord files")
-    parser.add_argument("--out-parquet", type=Path, default=None, help="Output parquet path when parsing TFRecords")
+    parser.add_argument("--fetch-hf-prompts", action="store_true", help="Fetch RichHF-18K scores + prompts via HF Parquet column projection")
+    parser.add_argument("--out-parquet", type=Path, default=None, help="Output parquet path when parsing/fetching")
     return parser.parse_args()
 
 
@@ -390,7 +500,12 @@ def main() -> int:
     set_seed(int(config["project"]["random_seed"]))
     dirs = ensure_dirs()
 
-    if args.parse_tfrecord_dir:
+    if args.fetch_hf_prompts:
+        out_pq = args.out_parquet or (dirs["processed"] / "richhf_with_prompts.parquet")
+        fetch_richhf_with_prompts_hf(out_pq)
+        if args.input_parquet is None:
+            args.input_parquet = out_pq
+    elif args.parse_tfrecord_dir:
         out_pq = args.out_parquet or (dirs["processed"] / "richhf_scores.parquet")
         max_rec = config["execution_limits"][mode].get("study3_sample_n")
         df = parse_richhf_tfrecords(args.parse_tfrecord_dir, out_pq, max_records=max_rec)
@@ -401,8 +516,7 @@ def main() -> int:
     pq_path = args.input_parquet or (dirs["processed"] / "richhf_scores.parquet")
     if not pq_path.exists():
         print(
-            f"ERROR: Input parquet not found: {pq_path}. Run TFRecord extraction in Colab first "
-            f"(see notebooks/colab_hybrid_runner.ipynb).",
+            f"ERROR: Input parquet not found: {pq_path}. Pass --fetch-hf-prompts or run TFRecord extraction in Colab.",
             file=sys.stderr,
         )
         return 1

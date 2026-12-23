@@ -75,6 +75,10 @@ anchor_dois:
   - "10.1038/s41598-024-54294-4"  # Grassini & Koivisto (2024)
   - "10.1038/s41598-023-45202-3"  # Horton Jr. et al. (2023)
   - "10.1016/j.chb.2023.107707"   # Millet et al. (2023)
+  - "10.1016/j.chb.2023.107875"   # Demmer et al. (2023)
+  - "10.1177/20416695231209846"   # Zhou & Kawabata (2023)
+  - "10.3389/fpsyg.2024.1497469"  # Frontiers in Psychology (2024) blind preference
+  - "10.1016/j.chbr.2026.101023"  # Zhang et al. (2026) CHB Reports
 
 eligibility:
   include: "Human evaluation experiments/surveys on visual images reporting AI-vs-human label effect size (Hedges' g convertible) or correlation matrix R (2017-2026)"
